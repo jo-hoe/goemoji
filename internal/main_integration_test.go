@@ -10,7 +10,11 @@ import (
 
 func Test_generateMap(t *testing.T) {
 	filePath := path.Join(os.TempDir(), "unittest_emoji_map.json")
-	defer os.Remove(filePath)
+	defer func() {
+		if err := os.Remove(filePath); err != nil {
+			t.Logf("failed to remove temp file: %v", err)
+		}
+	}()
 
 	generateMap(filePath)
 
@@ -26,7 +30,11 @@ func Test_storeMapToJSON_ValidMap(t *testing.T) {
 		"laugh": {"🤣"},
 	}
 	filePath := path.Join(os.TempDir(), "unittest_emoji_map.json")
-	defer os.Remove(filePath)
+	defer func() {
+		if err := os.Remove(filePath); err != nil {
+			t.Logf("failed to remove temp file: %v", err)
+		}
+	}()
 
 	storeMapToJSON(emojiMap, filePath)
 

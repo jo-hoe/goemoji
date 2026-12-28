@@ -1,3 +1,4 @@
+// Package main demonstrates usage of the goemoji library.
 package main
 
 import (

@@ -1,0 +1,20 @@
+{
+  "add": {
+    "face with bags under eyes": ["🫩"],
+    "fingerprint": ["🫆"],
+    "leafless tree": ["🪾"],
+    "root vegetable": ["🫜"],
+    "harp": ["🪉"],
+    "shovel": ["🪏"],
+    "splatter": ["🫟"],
+    "distorted face": ["🫪"],
+    "fight cloud": ["🫯"],
+    "hairy creature": ["🫈"],
+    "orca": ["🫍"],
+    "landslide": ["🛘"],
+    "trombone": ["🪊"],
+    "treasure chest": ["🪎"]
+  },
+  "override": {},
+  "remove": []
+}

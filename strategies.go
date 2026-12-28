@@ -27,7 +27,7 @@ func (r ReplaceSubstring) Emojify(
 	input string,
 	minimumWordLength int,
 	emojiTags map[string][]string,
-	emojiSet map[string]bool,
+	_ map[string]bool,
 ) (output string) {
 	currentString := strings.ToLower(input)
 	for i := maxKeyLength; i > 0; i-- {
@@ -115,7 +115,7 @@ func combineTokens(words []string, numWords int) []string {
 	capacity := len(words) - numWords + 1
 	tokens := make([]string, 0, capacity)
 
-	for i := 0; i < capacity; i++ {
+	for i := range capacity {
 		token := strings.Join(words[i:i+numWords], " ")
 		tokens = append(tokens, token)
 	}
