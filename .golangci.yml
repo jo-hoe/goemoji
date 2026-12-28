@@ -1,43 +1,4 @@
-run:
-  timeout: 5m
-  issues-exit-code: 1
-  tests: true
-
-linters-settings:
-  govet:
-    shadow: true
-  gocyclo:
-    min-complexity: 15
-  dupl:
-    threshold: 150
-  goconst:
-    min-len: 2
-    min-occurrences: 2
-  misspell:
-    locale: US
-  lll:
-    line-length: 120
-  goimports:
-    local-prefixes: github.com/jo-hoe/goemoji
-  gocritic:
-    enabled-tags:
-      - diagnostic
-      - experimental
-      - opinionated
-      - performance
-      - style
-    disabled-checks:
-      - dupImport
-      - ifElseChain
-      - octalLiteral
-      - whyNoLint
-      - wrapperFunc
-  depguard:
-    rules:
-      main:
-        deny:
-          - pkg: "github.com/jo-hoe/goemoji"
-            desc: "should not import self in examples"
+version: "2"
 
 linters:
   enable:
@@ -52,39 +13,86 @@ linters:
     - goconst
     - gocritic
     - gocyclo
-    - gofmt
-    - goimports
-    - mnd
     - goprintffuncname
     - gosec
-    - gosimple
     - govet
     - ineffassign
     - lll
     - misspell
+    - mnd
     - nakedret
     - noctx
     - nolintlint
+    - revive
     - rowserrcheck
+    - sqlclosecheck
     - staticcheck
-    - stylecheck
-    - typecheck
     - unconvert
     - unparam
     - unused
     - whitespace
+    - wrapcheck
+
+  settings:
+    dupl:
+      threshold: 150
+
+    exhaustive:
+      default-signifies-exhaustive: true
+
+    gocyclo:
+      min-complexity: 15
+
+    goconst:
+      min-len: 2
+      min-occurrences: 2
+
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - experimental
+        - opinionated
+        - performance
+        - style
+      disabled-checks:
+        - dupImport
+        - ifElseChain
+        - octalLiteral
+        - whyNoLint
+        - wrapperFunc
+
+    lll:
+      line-length: 120
+
+    misspell:
+      locale: US
+
+    depguard:
+      rules:
+        main:
+          deny:
+            - pkg: "github.com/jo-hoe/goemoji"
+              desc: "should not import self in examples"
+
+  exclusions:
+    rules:
+      - path: "_test\\.go$"
+        linters:
+          - dupl
+          - funlen
+          - gocyclo
+          - goconst
+          - mnd
+          - noctx
+          - revive
+          - wrapcheck
+      - path: "example/"
+        linters:
+          - depguard
+      - path: "internal/"
+        linters:
+          - gosec
 
 issues:
-  exclude-rules:
-    - path: _test\.go
-      linters:
-        - mnd
-        - funlen
-        - gocyclo
-        - dupl
-    - path: example/
-      linters:
-        - depguard
-    - path: internal/
-      linters:
-        - gosec
+  max-issues-per-linter: 0
+  max-same-issues: 0

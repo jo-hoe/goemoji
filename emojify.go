@@ -1,3 +1,4 @@
+// Package goemoji provides functionality to add emojis to text using configurable strategies.
 package goemoji
 
 import (
@@ -71,10 +72,10 @@ func (e *Emojifier) ExtractEmojis(text string) []string {
 func loadEmojiMap() (emojiMap map[string][]string, err error) {
 	data, err := emojiFileSystem.ReadFile(embedFileName)
 	if err != nil {
-		return emojiMap, err
+		return emojiMap, fmt.Errorf("reading embedded emoji file: %w", err)
 	}
 	if err := json.Unmarshal(data, &emojiMap); err != nil {
-		return emojiMap, err
+		return emojiMap, fmt.Errorf("unmarshaling emoji map: %w", err)
 	}
 
 	return emojiMap, nil

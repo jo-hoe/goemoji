@@ -105,6 +105,39 @@ emojis := emojifier.ExtractEmojis("Music 🎶 and dance 💃")
 fmt.Println(emojis) // ["🎶", "💃"]
 ```
 
+## Updating the Emoji Map
+
+`emoji_map.json` is auto-generated from the [github/gemoji](https://github.com/github/gemoji)
+source. Do not edit it by hand - any manual changes will be overwritten on the next run.
+
+To add, fix, or remove entries, edit `emoji_map_overrides.json` instead:
+
+```json
+{
+  "add": {
+    "my new emoji": ["🆕"]
+  },
+  "override": {
+    "existing key": ["🔄"]
+  },
+  "remove": ["key to drop"]
+}
+```
+
+- `add` - merges new entries (or appends to an existing key's list, deduplicating).
+- `override` - replaces an existing key's emoji list entirely.
+- `remove` - deletes a key from the map.
+
+Then regenerate:
+
+```bash
+make update-emojimap
+```
+
+The workflow `.github/workflows/update-emoji-map.yml` runs this automatically twice a year
+and commits any changes to `emoji_map.json`. Entries in `emoji_map_overrides.json` are always
+reapplied on top of the freshly fetched upstream data.
+
 ## Documentation
 
 For complete API documentation, examples, and detailed usage instructions, visit the [Go Reference](https://pkg.go.dev/github.com/jo-hoe/goemoji).
